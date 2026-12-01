@@ -1,0 +1,251 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F4F6F9"> <TextView
+    android:id="@+id/txtTituloTela"
+    android:layout_width="0dp"
+    android:layout_height="wrap_content"
+    android:text="Privacidade de Localização"
+    android:textSize="22sp"
+    android:textColor="#1A1A1A"
+    android:fontFamily="sans-serif-medium"
+    android:textAlignment="center"
+    app:layout_constraintTop_toTopOf="parent"
+    app:layout_constraintStart_toStartOf="parent"
+    app:layout_constraintEnd_toEndOf="parent"
+    android:layout_marginTop="24dp"
+    android:layout_marginStart="24dp"
+    android:layout_marginEnd="24dp"/>
+
+    <androidx.cardview.widget.CardView
+        android:id="@+id/cardTermos"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:cardCornerRadius="16dp"
+        app:cardElevation="2dp"
+        app:cardBackgroundColor="#FFFFFF"
+        app:layout_constraintTop_toBottomOf="@id/txtTituloTela"
+        app:layout_constraintBottom_toTopOf="@id/layoutAcoes"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="20dp"
+        android:layout_marginBottom="16dp"
+        android:layout_marginStart="20dp"
+        android:layout_marginEnd="20dp">
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fadeScrollbars="false"
+            android:scrollbarStyle="insideOverlay">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="20dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Ao usar nosso aplicativo/serviço, você concorda com os termos abaixo sobre coleta e uso de dados de localização."
+                    android:textSize="15sp"
+                    android:textColor="#333333"
+                    android:lineSpacingMultiplier="1.2"
+                    android:layout_marginBottom="20dp"/>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="1. Aceite e autorização"
+                    android:textSize="15sp"
+                    android:textStyle="bold"
+                    android:textColor="#1A1A1A"
+                    android:layout_marginBottom="4dp"/>
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="O acesso à sua localização só acontece após você permitir nas configurações do dispositivo. Sem autorização, não coletamos nem armazenamos dados de localização."
+                    android:textSize="14sp"
+                    android:textColor="#555555"
+                    android:lineSpacingMultiplier="1.2"
+                    android:layout_marginBottom="16dp"/>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="2. Tipos de localização coletados"
+                    android:textSize="15sp"
+                    android:textStyle="bold"
+                    android:textColor="#1A1A1A"
+                    android:layout_marginBottom="4dp"/>
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="• Localização precisa: via GPS do seu celular.\n• Localização aproximada: via endereço IP, rede móvel ou Wi-Fi."
+                    android:textSize="14sp"
+                    android:textColor="#555555"
+                    android:lineSpacingMultiplier="1.2"
+                    android:layout_marginBottom="16dp"/>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="3. Finalidades do uso"
+                    android:textSize="15sp"
+                    android:textStyle="bold"
+                    android:textColor="#1A1A1A"
+                    android:layout_marginBottom="4dp"/>
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Seus dados de localização são usados exclusivamente para:\n• Operação do serviço: entregar funcionalidades baseadas em local, como busca de lojas, rotas e entregas.\n• Personalização: adaptar conteúdo e ofertas à sua região.\n• Segurança e prevenção: detectar acessos suspeitos, fraudes e garantir estabilidade."
+                    android:textSize="14sp"
+                    android:textColor="#555555"
+                    android:lineSpacingMultiplier="1.2"
+                    android:layout_marginBottom="16dp"/>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="4. Base legal"
+                    android:textSize="15sp"
+                    android:textStyle="bold"
+                    android:textColor="#1A1A1A"
+                    android:layout_marginBottom="4dp"/>
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="A coleta ocorre com base no seu consentimento. Você pode revogar a qualquer momento desativando a permissão de localização."
+                    android:textSize="14sp"
+                    android:textColor="#555555"
+                    android:lineSpacingMultiplier="1.2"
+                    android:layout_marginBottom="16dp"/>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="5. Compartilhamento e terceiros"
+                    android:textSize="15sp"
+                    android:textStyle="bold"
+                    android:textColor="#1A1A1A"
+                    android:layout_marginBottom="4dp"/>
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Não comercializamos sua localização. O compartilhamento ocorre apenas com:\n• Fornecedores: parceiros de mapa, logística e nuvem que operam sob contrato de confidencialidade.\n• Obrigações legais: quando exigido por autoridades ou para cumprir lei."
+                    android:textSize="14sp"
+                    android:textColor="#555555"
+                    android:lineSpacingMultiplier="1.2"
+                    android:layout_marginBottom="16dp"/>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="6. Retenção e exclusão"
+                    android:textSize="15sp"
+                    android:textStyle="bold"
+                    android:textColor="#1A1A1A"
+                    android:layout_marginBottom="4dp"/>
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Mantemos dados de localização apenas enquanto forem necessários para as finalidades descritas. Você pode pedir a exclusão através de gbgabrielbatista1212@gmail.com. Dados anonimizados para estatísticas podem ser mantidos por mais tempo."
+                    android:textSize="14sp"
+                    android:textColor="#555555"
+                    android:lineSpacingMultiplier="1.2"
+                    android:layout_marginBottom="16dp"/>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="7. Controle do usuário"
+                    android:textSize="15sp"
+                    android:textStyle="bold"
+                    android:textColor="#1A1A1A"
+                    android:layout_marginBottom="4dp"/>
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Você tem direito de acessar, corrigir ou solicitar a exclusão dos seus dados de localização. Para isso, acesse as configurações do app ou contate gbgabrielbatista1212@gmail.com."
+                    android:textSize="14sp"
+                    android:textColor="#555555"
+                    android:lineSpacingMultiplier="1.2"
+                    android:layout_marginBottom="16dp"/>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="8. Alterações"
+                    android:textSize="15sp"
+                    android:textStyle="bold"
+                    android:textColor="#1A1A1A"
+                    android:layout_marginBottom="4dp"/>
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Podemos atualizar estes termos. Sempre que houver mudança relevante, vamos avisar pelo app ou email."
+                    android:textSize="14sp"
+                    android:textColor="#555555"
+                    android:lineSpacingMultiplier="1.2"
+                    android:layout_marginBottom="16dp"/>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="9. Contato"
+                    android:textSize="15sp"
+                    android:textStyle="bold"
+                    android:textColor="#1A1A1A"
+                    android:layout_marginBottom="4dp"/>
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Responsável pelo tratamento: Caldas e Fábio da empresa Jesus te ama\nEmail: gbgabrielbatista1212@gmail.com\nÚltima atualização: 11/06/2026"
+                    android:textSize="14sp"
+                    android:textColor="#555555"
+                    android:lineSpacingMultiplier="1.2"/>
+
+            </LinearLayout>
+        </ScrollView>
+    </androidx.cardview.widget.CardView>
+
+    <LinearLayout
+        android:id="@+id/layoutAcoes"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp"
+        android:background="#FFFFFF"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <CheckBox
+            android:id="@+id/cbAceito"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Li e aceito os termos de privacidade"
+            android:textSize="15sp"
+            android:textColor="#1A1A1A"
+            android:buttonTint="#1565C0"
+            android:paddingStart="12dp"
+            android:layout_marginBottom="16dp"/>
+
+        <Button
+            android:id="@+id/btnContinuar"
+            android:layout_width="match_parent"
+            android:layout_height="54dp"
+            android:text="Continuar"
+            android:textAllCaps="false"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#1565C0"
+            app:cornerRadius="12dp"/>
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
