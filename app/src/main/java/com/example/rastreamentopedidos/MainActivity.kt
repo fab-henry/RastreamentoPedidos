@@ -11,34 +11,30 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
         setContentView(R.layout.activity_main)
 
         val edtCodigo = findViewById<EditText>(R.id.edtCodigo)
         val btnAvancar = findViewById<Button>(R.id.btnAvancar)
+        val btnHistorico = findViewById<Button>(R.id.btnHistorico)
 
         btnAvancar.setOnClickListener {
-
-            if (edtCodigo.text.toString().isEmpty()) {
-
+            val codigo = edtCodigo.text.toString().trim()
+            if (codigo.isEmpty()) {
                 Toast.makeText(
                     this,
-                    "Digite um código",
+                    "Digite um código de pedido ou CPF",
                     Toast.LENGTH_SHORT
                 ).show()
-
             } else {
-
-                val intent =
-                    Intent(this, TermosActivity::class.java)
-
-                intent.putExtra(
-                    "codigoPedido",
-                    edtCodigo.text.toString()
-                )
-
+                val intent = Intent(this, TermosActivity::class.java)
+                intent.putExtra("codigoPedido", codigo)
                 startActivity(intent)
             }
+        }
+
+        btnHistorico.setOnClickListener {
+            val intent = Intent(this, HistoricoActivity::class.java)
+            startActivity(intent)
         }
     }
 }

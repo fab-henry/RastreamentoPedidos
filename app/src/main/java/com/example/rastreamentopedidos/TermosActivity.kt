@@ -9,45 +9,40 @@ import androidx.appcompat.app.AppCompatActivity
 
 class TermosActivity : AppCompatActivity() {
 
+    private lateinit var dbHelper: DatabaseHelper
+
     override fun onCreate(savedInstanceState: Bundle?) {
-
         super.onCreate(savedInstanceState)
-
         setContentView(R.layout.activity_termos)
 
-        val codigoPedido =
-            intent.getStringExtra("codigoPedido")
+        dbHelper = DatabaseHelper(this)
 
-        val cbAceito =
-            findViewById<CheckBox>(R.id.cbAceito)
+        val codigoPedido = intent.getStringExtra("codigoPedido") ?: ""
 
-        val btnContinuar =
-            findViewById<Button>(R.id.btnContinuar)
+        val cbAceito = findViewById<CheckBox>(R.id.cbAceito)
+        val btnContinuar = findViewById<Button>(R.id.btnContinuar)
 
         btnContinuar.setOnClickListener {
-
             if (!cbAceito.isChecked) {
-
                 Toast.makeText(
                     this,
-                    "Você deve aceitar os termos",
+                    "Você deve aceitar os termos de privacidade para continuar",
                     Toast.LENGTH_SHORT
                 ).show()
-
             } else {
-
-                val intent =
-                    Intent(
+                val pedido = dbHelper.buscarPedidoPorCodigo(codigoPedido)
+                if (pedido != null) {
+                    val intent = Intent(this, RastreamentoActivity::class.java)
+                    intent.putExtra("codigoPedido", codigoPedido)
+                    startActivity(intent)
+                    finish()
+                } else {
+                    Toast.makeText(
                         this,
-                        RastreamentoActivity::class.java
-                    )
-
-                intent.putExtra(
-                    "codigoPedido",
-                    codigoPedido
-                )
-
-                startActivity(intent)
+                        "Pedido '$codigoPedido' não foi encontrado no banco de dados.",
+                        Toast.LENGTH_LONG
+                    ).show()
+                }
             }
         }
     }
