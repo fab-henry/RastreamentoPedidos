@@ -11,6 +11,13 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.RastreamentoPedidos">
+
+        <activity
+            android:name=".CadastroPedidoActivity"
+            android:exported="false" />
+        <activity
+            android:name=".HistoricoActivity"
+            android:exported="false" />
         <activity
             android:name=".RastreamentoActivity"
             android:exported="false" />
